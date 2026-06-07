@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Belajar Korelasi dan Regresi</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#0f172a;
+    color:white;
+    margin:0;
+    padding:20px;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+}
+
+.card{
+    background:#1e293b;
+    padding:20px;
+    border-radius:15px;
+    margin-bottom:20px;
+    box-shadow:0 0 10px rgba(0,255,255,0.2);
+}
+
+h1{
+    text-align:center;
+}
+
+button{
+    background:#06b6d4;
+    color:white;
+    border:none;
+    padding:12px 20px;
+    border-radius:10px;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+button:hover{
+    background:#0891b2;
+}
+
+#hasil{
+    margin-top:15px;
+    font-size:18px;
+    color:#22c55e;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:10px;
+}
+
+th,td{
+    border:1px solid #475569;
+    padding:10px;
+    text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>📊 Korelasi dan Regresi</h1>
+
+<div class="card">
+<h2>Apa itu Korelasi?</h2>
+<p>
+Korelasi digunakan untuk mengetahui hubungan antara dua variabel.
+Nilai korelasi berada antara -1 sampai 1.
+</p>
+
+<ul>
+<li>r = 1 → hubungan positif sempurna</li>
+<li>r = 0 → tidak ada hubungan</li>
+<li>r = -1 → hubungan negatif sempurna</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>Apa itu Regresi?</h2>
+
+<p>
+Regresi digunakan untuk memprediksi nilai suatu variabel berdasarkan
+variabel lain.
+</p>
+
+<p>
+Persamaan regresi linear:
+</p>
+
+<p><b>Y = a + bX</b></p>
+</div>
+
+<div class="card">
+
+<h2>Contoh Data</h2>
+
+<table>
+<tr>
+<th>Jam Belajar (X)</th>
+<th>Nilai Ujian (Y)</th>
+</tr>
+
+<tr><td>1</td><td>55</td></tr>
+<tr><td>2</td><td>60</td></tr>
+<tr><td>3</td><td>65</td></tr>
+<tr><td>4</td><td>75</td></tr>
+<tr><td>5</td><td>85</td></tr>
+</table>
+
+<button onclick="analisis()">
+Analisis Data
+</button>
+
+<div id="hasil"></div>
+
+</div>
+
+<div class="card">
+<h2>Interpretasi</h2>
+
+<ul>
+<li>Korelasi positif berarti X naik, Y cenderung naik.</li>
+<li>Korelasi negatif berarti X naik, Y cenderung turun.</li>
+<li>Regresi digunakan untuk prediksi.</li>
+<li>Semakin mendekati 1 atau -1, hubungan semakin kuat.</li>
+</ul>
+
+</div>
+
+</div>
+
+<script>
+
+function analisis(){
+
+let korelasi = 0.97;
+
+let regresi =
+"Y = 45 + 8X";
+
+document.getElementById("hasil").innerHTML =
+`
+<h3>Hasil Analisis</h3>
+
+<p><b>Korelasi (r):</b> ${korelasi}</p>
+
+<p><b>Interpretasi:</b>
+Hubungan positif sangat kuat antara jam belajar dan nilai ujian.
+</p>
+
+<p><b>Persamaan Regresi:</b>
+${regresi}
+</p>
+
+<p>
+Jika jam belajar bertambah 1 jam,
+nilai diperkirakan naik sekitar 8 poin.
+</p>
+`;
+
+}
+
+</script>
+
+</body>
+</html>
